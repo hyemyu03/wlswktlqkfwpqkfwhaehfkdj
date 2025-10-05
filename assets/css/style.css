@@ -1,0 +1,51 @@
+
+:root{
+  --bg:#fffaf0;
+  --card:#f5f5f5;
+  --ink:#111;
+  --sub:#6b7280;
+  --brand:#f4c04a;
+  --pill:#bff0ea;
+  --pill-2:#c9eab2;
+  --shadow:0 8px 0 rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:ui-sans-serif,system-ui,AppleSDGothicNeo,"Noto Sans KR",Inter,Arial}
+a{color:inherit;text-decoration:none}
+.container{max-width:960px;margin:0 auto;padding:20px}
+.header{font-size:56px;font-weight:800;letter-spacing:-2px;margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--shadow);min-height:140px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.navbar{position:fixed;left:0;right:0;bottom:0;background:var(--brand);padding:12px 8px;border-top:3px solid #e1a700}
+.navbar .tabs{max-width:960px;margin:0 auto;display:flex;gap:18px;justify-content:space-between}
+.tab{flex:1;background:rgba(255,255,255,.6);border-radius:999px;padding:14px 10px;text-align:center;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.tab.active{outline:3px solid #fff}
+.bump{height:88px}
+.section-title{font-size:28px;font-weight:800;margin:24px 0 8px}
+.mission{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+/* Invest page */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.select{padding:10px 12px;border-radius:12px;border:2px solid #e5e7eb;background:#fff;font-size:16px}
+.btn{border:none;border-radius:12px;padding:10px 14px;background:#ffe8a3;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+.btn.secondary{background:#d1f3ee}
+.info-row{display:flex;justify-content:space-between;align-items:end;margin-top:12px}
+.label{color:var(--sub)}
+.price{font-size:28px;font-weight:900}
+.delta{font-weight:900}
+.positive{color:#16a34a}
+.negative{color:#dc2626}
+.canvas-wrap{background:#f1f1f1;border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+/* Game grid */
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.game-tile{background:#f7f7f7;border-radius:24px;height:160px;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:var(--shadow)}
+
+/* Shop */
+.shop-box{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:16px;margin:16px 0}
+.help{position:absolute;right:20px;top:20px;font-weight:900;background:#fff;padding:6px 10px;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+
+/* Easy page */
+.switch{display:flex;align-items:center;gap:12px}
+.switch .knob{width:56px;height:32px;background:#eee;border-radius:999px;position:relative;box-shadow:inset 0 2px 0 rgba(0,0,0,.1)}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#f4c04a;transition:transform .2s}
+.switch input:checked + .knob::after{transform:translateX(24px)}
+.note{color:var(--sub);font-size:14px}

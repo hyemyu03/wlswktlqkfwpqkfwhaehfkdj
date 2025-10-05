@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOME</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">HOME</div>
+  <div class="card" style="display:flex;gap:16px;justify-content:space-between;">
+    <div>
+      <div style="font-size:32px;font-weight:900">000님</div>
+      <div class="label">00중학교 / 3학년</div>
+      <a class="btn" href="/pages/home_profile.html" style="display:inline-block;margin-top:8px">내 정보</a>
+    </div>
+    <div style="width:96px;height:96px;border-radius:50%;background:#e5e7eb"></div>
+  </div>
+
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:24px 28px">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="width:72px;height:72px;border-radius:16px;background:#e5f0ff"></div>
+      <div>
+        <div style="font-size:40px;font-weight:900">2,500 걸음</div>
+        <div class="label">보상까지 - 4,500 더!</div>
+        <div class="label">〉 나는 상위 32%!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">미션</div>
+  <div class="mission">10초 사이트 광고 보고 10캐시 받기</div>
+  <div class="mission">어플 다운로드하고 200캐시 받기</div>
+  <div class="mission">친구 초대하고 1000캐시 받기</div>
+
+  <div class="section-title">바로가기</div>
+  <div class="grid">
+    <a class="card" href="/pages/invest.html">My 자산</a>
+    <a class="card" href="/pages/game.html">게임</a>
+    <a class="card" href="/pages/easy.html">투자 용어집</a>
+  </div>
+<div class="navbar"><div class="tabs">
+<a class="tab" href="pages/rank.html">순위</a>
+<a class="tab" href="pages/invest.html">투자</a>
+<a class="tab active" href="pages/index.html">홈</a>
+<a class="tab" href="pages/shop.html">상점</a>
+</div></div><div class='bump'></div>
+</div>
+<script>
+// PWA SW
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+</script>
+</body></html>

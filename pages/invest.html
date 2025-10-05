@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>투자</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">투자</div>
+
+  <div class="canvas-wrap" style="height:320px">
+    <canvas id="chart"></canvas>
+  </div>
+
+  <div class="toolbar">
+    <select id="stockSelect" class="select"></select>
+    <button class="btn" data-range="1d" data-intv="5m">1일</button>
+    <button class="btn" data-range="5d" data-intv="30m">1주</button>
+    <button class="btn" data-range="1mo" data-intv="1d">1개월</button>
+    <button class="btn" data-range="3mo" data-intv="1d">3개월</button>
+    <button class="btn" data-range="1y" data-intv="1wk">1년</button>
+  </div>
+
+  <div class="info-row">
+    <div style="font-size:26px;font-weight:900" id="stockName">종목 이름</div>
+    <div class="price"><span id="price">—</span> <span class="label">원</span> <span id="delta"></span></div>
+  </div>
+
+  <div class="grid" style="margin-top:20px">
+    <a class="card" href="/pages/community.html">커뮤니티</a>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <button class="btn secondary">매수(사기)</button>
+      <button class="btn">매도(팔기)</button>
+    </div>
+  </div>
+<div class="navbar"><div class="tabs">
+<a class="tab" href="rank.html">순위</a>
+<a class="tab active" href="invest.html">투자</a>
+<a class="tab" href="../index.html">홈</a>
+<a class="tab" href="shop.html">상점</a>
+</div></div><div class='bump'></div>
+</div>
+<script type="module">
+import {STOCKS, populateSelect, makeChart, formatWon, formatDelta} from "/assets/js/stock.js";
+
+const select = document.getElementById('stockSelect');
+populateSelect(select);
+let symbol = select.value;
+let current = { chart:null };
+
+async function refresh(range="1mo", interval="1d"){
+  if(current.chart){ current.chart.destroy(); }
+  const res = await makeChart(document.getElementById('chart'), symbol, {range, interval});
+  current.chart = res.chart;
+  document.getElementById('price').textContent = formatWon(res.last);
+  document.getElementById('delta').innerHTML = formatDelta(res.deltaPct);
+  const name = Object.entries(STOCKS).find(([k,v])=>v===symbol)?.[0] || symbol;
+  document.getElementById('stockName').textContent = name;
+}
+
+select.addEventListener('change', ()=>{ symbol = select.value; refresh(); });
+
+document.querySelectorAll('.btn[data-range]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    refresh(btn.dataset.range, btn.dataset.intv);
+  });
+});
+
+// initial
+refresh();
+
+</script>
+</body></html>
